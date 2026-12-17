@@ -1,6 +1,9 @@
+import { blockSites, unblockSites } from "./blocker.js";
+
 const FOCUS_MINUTES = 25;
 
 const statusText = document.getElementById("status");
+const statsText = document.getElementById("stats");
 const startButton = document.getElementById("start");
 const stopButton = document.getElementById("stop");
 let endTime = null;
@@ -25,6 +28,7 @@ startButton.addEventListener("click", async () => {
   endTime = Date.now() + FOCUS_MINUTES * 60 * 1000;
   await chrome.storage.local.set({ endTime });
   await chrome.alarms.create("focus-end", { when: endTime });
+  await blockSites();
   await chrome.action.setBadgeText({ text: "ON" });
   render();
 });
@@ -32,14 +36,16 @@ startButton.addEventListener("click", async () => {
 stopButton.addEventListener("click", async () => {
   endTime = null;
   await chrome.storage.local.remove("endTime");
-  await chrome.alarms.clear("focus-end");
+  await chrome.alarms.clearAll();
+  await unblockSites();
   await chrome.action.setBadgeText({ text: "" });
   render();
 });
 
 async function init() {
-  const saved = await chrome.storage.local.get("endTime");
-  endTime = saved.endTime ?? null;
+  const saved = await chrome.storage.local.get({ endTime: null, turnedBack: 0 });
+  endTime = saved.endTime;
+  statsText.textContent = `Times you turned back: ${saved.turnedBack}`;
   if (!endTime) await chrome.action.setBadgeText({ text: "" });
   render();
   setInterval(render, 1000);
