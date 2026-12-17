@@ -11,11 +11,11 @@ async function render() {
   const focusing = isFocusing(endTime);
   startButton.hidden = focusing;
   stopButton.hidden = !focusing;
-  startButton.textContent = `Start ${focusMinutes}-minute focus`;
-  statsText.textContent = `Times you turned back: ${turnedBack}`;
+  startButton.textContent = `Lock in for ${focusMinutes} minutes`;
+  statsText.textContent = `Times you locked back in: ${turnedBack}`;
 
   if (!focusing) {
-    statusText.textContent = "Not focusing";
+    statusText.textContent = "Not locked in";
     return;
   }
   const totalSeconds = Math.ceil((endTime - Date.now()) / 1000);
