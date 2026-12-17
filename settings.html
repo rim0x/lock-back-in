@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Focus Guard settings</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="settings.css">
+  </head>
+  <body>
+    <main>
+      <h1>Focus Guard settings</h1>
+      <p id="locked" hidden>Settings are locked until your focus session ends.</p>
+
+      <fieldset id="controls">
+        <h2>Timing</h2>
+        <label>
+          Session length
+          <select id="focus-minutes">
+            <option value="15">15 minutes</option>
+            <option value="25">25 minutes</option>
+            <option value="50">50 minutes</option>
+          </select>
+        </label>
+        <label>
+          Wait before you can continue
+          <select id="wait-seconds">
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+            <option value="15">15 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </label>
+
+        <h2>Blocked sites</h2>
+        <form id="add-form">
+          <input id="new-site" type="text" placeholder="netflix.com" aria-label="Site to block" autocomplete="off">
+          <button class="primary">Add site</button>
+        </form>
+        <p id="message" role="status"></p>
+        <ul id="sites"></ul>
+      </fieldset>
+    </main>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

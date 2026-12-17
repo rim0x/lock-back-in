@@ -1,0 +1,33 @@
+body {
+  width: 260px;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#status {
+  margin: 12px 0;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+#start,
+#stop {
+  width: 100%;
+}
+
+#stats {
+  margin: 16px 0 4px;
+  font-size: 14px;
+}
+
+#settings {
+  padding: 4px;
+  border: none;
+  font-size: 14px;
+  text-decoration: underline;
+}

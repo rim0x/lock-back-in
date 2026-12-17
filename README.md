@@ -7,6 +7,8 @@ A Chrome extension that makes you pause before opening a distracting site.
 - 25-minute focus timer that keeps running when the popup is closed
 - Pause page with a wait before you can continue
 - Counts how many times you turned back
+- Choose your own sites, session length and waiting time
+- Settings lock during a session, and blocking survives a browser restart
 
 ## Privacy
 Chrome applies the blocking rules itself, so the extension never reads your browsing history.
